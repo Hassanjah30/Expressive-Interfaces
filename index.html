@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ten Hours Apart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Mukta:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="viewport">
+    <div id="world">
+
+      <section class="panel p-yellow" id="panel-0">
+        <div class="board">
+          <div class="flowers">&#10047; &#10047; &#10047;</div>
+          <div class="title-row">
+            <h1 class="en-title">Ten<br>Hours<br>Apart</h1>
+            <p class="ur ur-title">دس گھنٹے دور</p>
+          </div>
+          <div class="clock-row">
+            <p><span class="small-label">Mississauga</span><span class="time" id="t-home">--:--</span></p>
+            <p class="right"><span class="small-label">Lahore</span><span class="time" id="t-away">--:--</span></p>
+          </div>
+          <p class="cue">drag, or tap the right side, to drive to Lahore <span class="arrow">&rarr;</span></p>
+        </div>
+      </section>
+
+      <section class="panel p-pink" id="panel-1">
+        <div class="board">
+          <p class="stop-label">stop 1 &middot; the call</p>
+          <div class="call">
+            <div id="mirrors"></div>
+            <button id="hold" aria-label="press and hold to call">
+              <span class="ur">دبائے رکھیں</span>
+              <span class="hold-en">hold</span>
+            </button>
+          </div>
+          <p class="line" id="call-line">press and hold to call home. on a phone, keep tapping.</p>
+        </div>
+        <div class="gate" id="gate-1"><span>finish the call first</span></div>
+      </section>
+
+      <section class="panel p-green" id="panel-2">
+        <div class="board">
+          <p class="stop-label">stop 2 &middot; when are we both awake?</p>
+          <div class="clocks">
+            <div class="clock-box">
+              <canvas class="face" id="face-home" width="220" height="220"></canvas>
+              <p class="clock-name">Mississauga <span id="state-home"></span></p>
+            </div>
+            <div class="clock-box">
+              <canvas class="face" id="face-away" width="220" height="220"></canvas>
+              <p class="clock-name">Lahore <span id="state-away"></span></p>
+            </div>
+          </div>
+          <input type="range" id="slider" min="0" max="23" value="2" aria-label="time of day in mississauga">
+          <p class="banner" id="ov-msg">turn the day until you're both awake.</p>
+          <p class="small" id="ov-count">0 of 3 conversations found</p>
+        </div>
+        <div class="gate" id="gate-2"><span>find all three first</span></div>
+      </section>
+
+      <section class="panel p-blue" id="panel-3">
+        <div class="board">
+          <p class="stop-label">stop 3 &middot; words that only make sense slowly</p>
+          <div class="plates">
+            <div class="plate">home</div>
+            <div class="plate">mother</div>
+            <div class="plate">rain</div>
+            <div class="plate">tea</div>
+            <div class="plate">friend</div>
+            <div class="plate">return</div>
+          </div>
+        </div>
+        <div class="gate" id="gate-3"><span>read them all first</span></div>
+      </section>
+
+      <section class="panel p-orange" id="panel-4">
+        <div class="board">
+          <p class="stop-label">stop 4 &middot; somewhere over the arabian sea</p>
+          <h2 id="tomorrow-line">It's already tomorrow there.</h2>
+          <p class="small" id="tomorrow-sub"></p>
+        </div>
+      </section>
+
+      <section class="panel p-red" id="panel-5">
+        <div class="board">
+          <p class="stop-label">arrived &middot; Lahore</p>
+          <p class="arrive" id="arr-time">--:--</p>
+          <p class="small" id="arr-wx"></p>
+          <p class="line" id="arr-line"></p>
+          <p class="ur sign-off">دیکھ مگر پیار سے</p>
+          <p class="small">"look, but with love." the back of every truck says it.</p>
+          <button class="back" id="btn-back">&larr; drive back</button>
+        </div>
+      </section>
+
+      <div id="fringe"></div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <p class="plaque"><span class="small-label">time where you are</span><span id="hud-time">--:--</span></p>
+    <p class="plaque right"><span class="small-label">still to go</span><span id="hud-left">10 hrs</span></p>
+  </div>
+  <p id="nudge"></p>
+  <canvas id="road"></canvas>
+  <span class="road-label" id="label-yyz">YYZ</span>
+  <span class="road-label" id="label-lhe">LHE</span>
+
+  <script src="script.js"></script>
+</body>
+</html>

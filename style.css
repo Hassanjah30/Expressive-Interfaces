@@ -1,0 +1,608 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #1b1b1b;
+  color: #1b1b1b;
+  font-family: 'Mukta', sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-weight: 700;
+  direction: rtl;
+}
+
+.small {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.small-label {
+  font-family: 'Mukta', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  cursor: grab;
+}
+
+#viewport.dragging {
+  cursor: grabbing;
+}
+
+#world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 6px solid #1b1b1b;
+}
+
+.p-yellow { background: #ffd400; }
+.p-pink { background: #e4007c; }
+.p-green { background: #00a86b; }
+.p-blue { background: #0047bb; }
+.p-orange { background: #ff7a00; }
+.p-red { background: #e0262b; }
+
+.board {
+  position: absolute;
+  top: 78px;
+  right: 40px;
+  bottom: 88px;
+  left: 40px;
+  background: #fff6dc;
+  border: 10px dashed #1b1b1b;
+  padding: 3vh 4vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 2vh;
+  overflow: hidden;
+}
+
+.stop-label {
+  display: inline-block;
+  font-family: 'Rakkas', serif;
+  font-size: 22px;
+  color: #ffd400;
+  background: #1b1b1b;
+  padding: 2px 14px 4px;
+  transform: rotate(-2deg);
+  box-shadow: 4px 4px 0 #e4007c;
+}
+
+.line {
+  font-weight: 700;
+  font-size: 21px;
+  min-height: 34px;
+}
+
+.gate {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  background: #ffd400;
+  border-left: 6px solid #1b1b1b;
+  border-right: 6px solid #1b1b1b;
+  transition: opacity 0.6s;
+}
+
+.gate span {
+  position: absolute;
+  top: 45%;
+  left: -70px;
+  width: 170px;
+  font-family: 'Rakkas', serif;
+  font-size: 16px;
+  text-align: center;
+  color: #ffd400;
+  background: #1b1b1b;
+  transform: rotate(-90deg);
+}
+
+.gate.open {
+  opacity: 0;
+}
+
+.gate.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-12px); }
+  75% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+.flowers {
+  font-size: 32px;
+  color: #00a86b;
+  letter-spacing: 12px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 4vw;
+}
+
+.en-title {
+  font-family: 'Rakkas', serif;
+  font-weight: 400;
+  font-size: 13vh;
+  line-height: 0.92;
+  color: #0047bb;
+  text-align: left;
+  text-shadow: 3px 3px 0 #ffd400, 7px 7px 0 #1b1b1b;
+}
+
+.ur-title {
+  font-size: 10vh;
+  line-height: 2;
+  color: #e4007c;
+  text-shadow: 4px 4px 0 #1b1b1b;
+}
+
+.clock-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.clock-row p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.clock-row .right {
+  align-items: flex-end;
+}
+
+.clock-row .small-label {
+  color: #e4007c;
+}
+
+.time {
+  font-family: 'Rakkas', serif;
+  font-size: 37px;
+  line-height: 1;
+}
+
+.cue {
+  font-family: 'Rakkas', serif;
+  font-size: 24px;
+  color: #e4007c;
+}
+
+.arrow {
+  display: inline-block;
+  animation: drive 1.1s ease-in-out infinite;
+}
+
+@keyframes drive {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+  100% { transform: translateX(0); }
+}
+
+.call {
+  position: relative;
+  width: 44vh;
+  height: 44vh;
+}
+
+.mirror {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 3px solid #1b1b1b;
+  background: #c9ced6;
+  transition: background 0.2s;
+}
+
+.mirror.lit {
+  background: #ffd400;
+  box-shadow: 0 0 14px #ffd400;
+}
+
+#hold {
+  position: absolute;
+  top: 16%;
+  right: 16%;
+  bottom: 16%;
+  left: 16%;
+  border-radius: 50%;
+  border: 6px solid #1b1b1b;
+  background: #e4007c;
+  box-shadow: 6px 6px 0 #1b1b1b;
+  color: #fff6dc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.15s;
+}
+
+#hold .ur {
+  font-size: 19px;
+  line-height: 2.2;
+}
+
+.hold-en {
+  font-family: 'Rakkas', serif;
+  font-size: 7vh;
+  line-height: 0.9;
+}
+
+#hold.pressed {
+  transform: scale(0.94);
+  background: #00a86b;
+}
+
+.clocks {
+  display: flex;
+  gap: 6vw;
+}
+
+.clock-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.face {
+  width: 30vh;
+  height: 30vh;
+}
+
+.clock-name {
+  font-family: 'Rakkas', serif;
+  font-size: 21px;
+}
+
+.clock-name span {
+  font-family: 'Mukta', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 1px 8px;
+  border: 2px solid #1b1b1b;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.clock-name span.awake {
+  background: #ffd400;
+}
+
+#slider {
+  width: 520px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.banner {
+  font-family: 'Rakkas', serif;
+  font-size: 22px;
+  background: #ffd400;
+  border: 3px solid #1b1b1b;
+  box-shadow: 5px 5px 0 #1b1b1b;
+  padding: 4px 16px 6px;
+  max-width: 560px;
+  transform: rotate(-1deg);
+}
+
+.banner.show {
+  animation: pop 0.45s ease-out;
+}
+
+@keyframes pop {
+  from { transform: rotate(-1deg) scale(0.7); }
+  to { transform: rotate(-1deg) scale(1); }
+}
+
+.plates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  width: 900px;
+  max-width: 100%;
+}
+
+.plate {
+  width: 30%;
+  height: 15vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rakkas', serif;
+  font-size: 6vh;
+  color: #ffd400;
+  background: #0047bb;
+  border: 4px solid #1b1b1b;
+  box-shadow: 5px 5px 0 #1b1b1b;
+  transition: transform 0.8s linear, background 0.8s linear;
+}
+
+.plate:hover {
+  transform: rotate(-4deg) scale(0.94);
+  background: #ff7a00;
+}
+
+.plate.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 4vh;
+  line-height: 2.2;
+  color: #fff6dc;
+  background: #e4007c;
+  transform: rotate(2deg);
+}
+
+h2 {
+  font-family: 'Rakkas', serif;
+  font-weight: 400;
+  font-size: 10vh;
+  line-height: 1;
+  color: #0047bb;
+  text-shadow: 3px 3px 0 #ffd400, 6px 6px 0 #1b1b1b;
+  max-width: 800px;
+}
+
+.arrive {
+  font-family: 'Rakkas', serif;
+  font-size: 20vh;
+  line-height: 0.9;
+  color: #e0262b;
+  text-shadow: 4px 4px 0 #ffd400, 9px 9px 0 #1b1b1b;
+}
+
+.sign-off {
+  font-size: 5vh;
+  color: #e4007c;
+  line-height: 2;
+}
+
+.back {
+  font-family: 'Rakkas', serif;
+  font-size: 18px;
+  color: #ffd400;
+  background: #1b1b1b;
+  border: none;
+  padding: 4px 16px 6px;
+  box-shadow: 4px 4px 0 #e4007c;
+}
+
+#fringe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  height: 3px;
+  background: #c9a227;
+}
+
+.bell {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 30px;
+  background: #c9a227;
+  border: 2px solid #1b1b1b;
+  border-radius: 0 0 6px 6px;
+  transform-origin: top center;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.plaque {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Rakkas', serif;
+  font-size: 24px;
+  line-height: 1;
+  color: #ffd400;
+  background: #1b1b1b;
+  border: 3px solid #ffd400;
+  padding: 4px 11px 6px;
+}
+
+.plaque .small-label {
+  color: #fff6dc;
+  margin-bottom: 4px;
+}
+
+.plaque.right {
+  align-items: flex-end;
+}
+
+#road {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 56px;
+}
+
+.road-label {
+  position: fixed;
+  bottom: 30px;
+  font-family: 'Rakkas', serif;
+  font-size: 16px;
+  color: #fff6dc;
+}
+
+#label-yyz {
+  left: 12px;
+}
+
+#label-lhe {
+  right: 12px;
+}
+
+#nudge {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  width: 340px;
+  margin-left: -170px;
+  text-align: center;
+  font-family: 'Rakkas', serif;
+  font-size: 18px;
+  color: #ffd400;
+  background: #1b1b1b;
+  border: 3px solid #ffd400;
+  padding: 3px 16px 5px;
+}
+
+#nudge.show {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .board {
+    top: 76px;
+    right: 14px;
+    bottom: 78px;
+    left: 14px;
+    padding: 3vh 5vw;
+    border-width: 6px;
+  }
+
+  .title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .en-title {
+    font-size: 13vw;
+    text-shadow: 2px 2px 0 #ffd400, 4px 4px 0 #1b1b1b;
+  }
+
+  .ur-title {
+    font-size: 12vw;
+    align-self: flex-end;
+  }
+
+  .time {
+    font-size: 27px;
+  }
+
+  .cue {
+    font-size: 19px;
+  }
+
+  .call {
+    width: 64vw;
+    height: 64vw;
+  }
+
+  .clocks {
+    gap: 4vw;
+  }
+
+  .face {
+    width: 36vw;
+    height: 36vw;
+  }
+
+  .clock-name {
+    font-size: 16px;
+  }
+
+  .clock-name span {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  .plate {
+    width: 45%;
+    height: 64px;
+    font-size: 24px;
+  }
+
+  .plate.urdu {
+    font-size: 21px;
+  }
+
+  .banner {
+    font-size: 18px;
+  }
+
+  .plaque {
+    font-size: 18px;
+  }
+
+  .gate {
+    width: 26px;
+  }
+
+  .gate span {
+    font-size: 13px;
+    left: -75px;
+  }
+
+  h2 {
+    font-size: 9vw;
+    text-shadow: 2px 2px 0 #ffd400, 3px 3px 0 #1b1b1b;
+  }
+
+  .arrive {
+    font-size: 16vw;
+    text-shadow: 2px 2px 0 #ffd400, 4px 4px 0 #1b1b1b;
+  }
+
+  #nudge {
+    width: 280px;
+    margin-left: -140px;
+    font-size: 15px;
+  }
+}
